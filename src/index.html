@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self';">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- Title bar (drag region) -->
+  <div class="title-bar">
+    <span class="title-bar__icon">🍅</span>
+    <span class="title-bar__text">番茄钟</span>
+    <div class="title-bar__actions">
+      <button class="title-bar__btn" id="btn-minimize" title="最小化">─</button>
+      <button class="title-bar__btn title-bar__btn--close" id="btn-close" title="关闭">✕</button>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="app">
+    <!-- Timer Ring -->
+    <div class="timer-section">
+      <svg class="timer-ring" viewBox="0 0 300 300" width="280" height="280">
+        <!-- Background track -->
+        <circle class="timer-ring__track"
+                cx="150" cy="150" r="130"
+                fill="none"
+                stroke-width="8" />
+        <!-- Progress ring -->
+        <circle class="timer-ring__progress"
+                cx="150" cy="150" r="130"
+                fill="none"
+                stroke-width="8"
+                stroke-linecap="round" />
+      </svg>
+      <div class="timer-display">
+        <span class="timer-display__time" id="time-display">25:00</span>
+        <span class="timer-display__label" id="state-label">就绪</span>
+      </div>
+    </div>
+
+    <!-- Session dots -->
+    <div class="session-dots" id="session-dots">
+      <span class="session-dot" data-index="0"></span>
+      <span class="session-dot" data-index="1"></span>
+      <span class="session-dot" data-index="2"></span>
+      <span class="session-dot" data-index="3"></span>
+    </div>
+    <div class="session-label" id="session-label">0 / 4 轮</div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn--primary" id="btn-start">
+        <span class="btn__icon">▶</span>
+        <span class="btn__text">开始</span>
+      </button>
+      <button class="btn btn--secondary" id="btn-pause" disabled>
+        <span class="btn__icon">⏸</span>
+        <span class="btn__text">暂停</span>
+      </button>
+      <button class="btn btn--secondary" id="btn-reset" disabled>
+        <span class="btn__icon">↺</span>
+        <span class="btn__text">重置</span>
+      </button>
+    </div>
+
+    <!-- Settings toggle -->
+    <button class="settings-toggle" id="btn-settings-toggle">
+      <span>⚙</span> 设置
+    </button>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settings-panel">
+      <div class="settings-panel__content">
+        <div class="settings-field">
+          <label for="setting-work">工作时长（分钟）</label>
+          <input type="number" id="setting-work" min="1" max="120" value="25">
+        </div>
+        <div class="settings-field">
+          <label for="setting-short-break">短休息（分钟）</label>
+          <input type="number" id="setting-short-break" min="1" max="60" value="5">
+        </div>
+        <div class="settings-field">
+          <label for="setting-long-break">长休息（分钟）</label>
+          <input type="number" id="setting-long-break" min="1" max="60" value="15">
+        </div>
+        <div class="settings-field">
+          <label for="setting-interval">长休息间隔（轮）</label>
+          <input type="number" id="setting-interval" min="1" max="10" value="4">
+        </div>
+        <div class="settings-field settings-field--checkbox">
+          <label>
+            <input type="checkbox" id="setting-sound" checked>
+            启用声音提醒
+          </label>
+        </div>
+        <div class="settings-field settings-field--checkbox">
+          <label>
+            <input type="checkbox" id="setting-notification" checked>
+            启用桌面通知
+          </label>
+        </div>
+        <div class="settings-actions">
+          <button class="btn btn--primary btn--small" id="btn-save-settings">保存</button>
+          <button class="btn btn--secondary btn--small" id="btn-cancel-settings">取消</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="renderer/app.js"></script>
+</body>
+</html>
